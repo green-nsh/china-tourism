@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全部景点 · 行者·游</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">行者<span>·游</span></div>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="attractions.html" class="active">景点</a>
+      <a href="guides.html">攻略</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="section-title"><h2>全部景点</h2></div>
+
+  <div class="search-box" style="max-width:520px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,.05);">
+    <input id="search" type="text" placeholder="搜索景点、城市、标签...">
+    <button id="searchBtn">搜索</button>
+  </div>
+
+  <div id="regionTabs" class="region-tabs"></div>
+  <div id="grid" class="grid"></div>
+</div>
+
+<div id="modal" class="modal"><div class="modal-content"></div></div>
+
+<footer>© 2026 行者·游 | 发现中国之美</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>
+  renderGrid('grid', ATTRACTIONS);
+  setupRegionTabs('regionTabs', 'grid', ATTRACTIONS);
+  setupSearch('search', 'searchBtn', 'grid');
+
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q');
+  if (q) {
+    document.getElementById('search').value = q;
+    document.getElementById('searchBtn').click();
+  }
+</script>
+</body>
+</html>

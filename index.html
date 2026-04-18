@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行者 · 发现中国之美</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">行者<span>·游</span></div>
+    <div class="nav-links">
+      <a href="index.html" class="active">首页</a>
+      <a href="attractions.html">景点</a>
+      <a href="guides.html">攻略</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>发现中国之美</h1>
+  <p>从长城脚下到西湖之畔，开启属于你的旅程</p>
+  <div class="search-box">
+    <input id="heroSearch" type="text" placeholder="搜索景点、城市或地区...">
+    <button id="heroSearchBtn">搜索</button>
+  </div>
+</section>
+
+<div class="container">
+  <div class="section-title">
+    <h2>热门景点</h2>
+    <a href="attractions.html">查看全部 →</a>
+  </div>
+  <div id="hotGrid" class="grid"></div>
+</div>
+
+<div class="container" style="padding-top:0;">
+  <div class="section-title">
+    <h2>精选攻略</h2>
+    <a href="guides.html">更多攻略 →</a>
+  </div>
+  <div id="guideList" class="guide-list"></div>
+</div>
+
+<div id="modal" class="modal"><div class="modal-content"></div></div>
+
+<footer>
+  © 2026 行者·游 | 发现中国之美 · 本站图文仅供演示
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>
+  renderGrid('hotGrid', ATTRACTIONS.filter(a => a.hot).slice(0, 8));
+  renderGuides('guideList', GUIDES.slice(0, 3));
+  document.getElementById('heroSearchBtn').onclick = () => {
+    const q = document.getElementById('heroSearch').value.trim();
+    location.href = 'attractions.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+  };
+  document.getElementById('heroSearch').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('heroSearchBtn').click();
+  });
+</script>
+</body>
+</html>

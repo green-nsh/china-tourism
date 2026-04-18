@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅游攻略 · 行者·游</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">行者<span>·游</span></div>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="attractions.html">景点</a>
+      <a href="guides.html" class="active">攻略</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="section-title"><h2>旅游攻略 · 游记</h2></div>
+  <div id="regionTabs" class="region-tabs"></div>
+  <div id="guideList" class="guide-list"></div>
+</div>
+
+<footer>© 2026 行者·游 | 发现中国之美</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>
+  renderGuides('guideList', GUIDES);
+
+  const tabs = document.getElementById('regionTabs');
+  const regionList = [['all', '全部'], ...Object.entries(REGIONS)];
+  tabs.innerHTML = regionList.map(([k, v], i) =>
+    `<button data-region="${k}" class="${i === 0 ? 'active' : ''}">${v}</button>`
+  ).join('');
+  tabs.addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    tabs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    const r = e.target.dataset.region;
+    renderGuides('guideList', r === 'all' ? GUIDES : GUIDES.filter(g => g.region === r));
+  });
+</script>
+</body>
+</html>
